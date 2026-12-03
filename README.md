@@ -23,14 +23,7 @@
 
 ## 怎么搭的
 
-```mermaid
-flowchart LR
-    F["飞书表格"] --> S["沙箱里的同步脚本"]
-    H["BI 平台"] --> S
-    S -->|"唯一的写入口"| DB[("托管 PostgreSQL")]
-    DB --> APP["看板应用<br/>serverless"]
-    APP --> U["浏览器"]
-```
+<img src="assets/flow.png" alt="数据流" width="100%">
 
 这个应用最容易看错的地方是**谁负责取数**。看板应用本身跑在 [pi-cloud](https://github.com/chenminghuan-cn/pi-cloud) 的 serverless 微应用上，那里既没有飞书和 BI 的凭证，也没有公网出口。所以外部数据全部由 pi-cloud 沙箱里的一个守护脚本去取：每 10 分钟看一下页面上有没有人点了“同步”，每小时跑一次全量，再把待分析的异常推到飞书群里。看板应用只读写自己的库。
 
